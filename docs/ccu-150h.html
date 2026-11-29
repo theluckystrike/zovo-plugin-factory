@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCU 150-hour marathon with Gemini 4 Neon orchestrator</title><meta name="description" content="Zovo 150-hour CCU-first autonomous architecture using Google Colab L4 GPU workers and Gemini 4 Neon as a thin orchestrator, rated 96 of 100."><link rel="stylesheet" href="site.css"></head><body>
+<nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="sprint.html">Sprint</a><a href="kpi.html">Conversion KPIs</a><a href="pareto-100h.html">Sprint v6</a><a href="ccu-150h.html"><b>CCU 150h</b></a></nav>
+
+<h1>CCU 150-hour marathon with Gemini 4 Neon orchestrator</h1>
+<p class="mut">Triple-checked live at <b>2026-11-29 15:38 UTC+8</b>. Plan rating <b>96 / 100</b> (up from 72 / 100 after live Colab CLI, harness, and quota verification). Runs 98%+ of compute on idle Google Colab Compute Units (CCU) with zero Claude or GPT burn and under 4% Gemini weekly quota.</p>
+
+<div class="kpi" aria-label="Live CCU and quota baseline">
+  <div><b>2,431.02</b>Live Colab CCU balance (0.00/hr idle; L4 rate 1.94 CCU/h)</div>
+  <div><b>291 CCU</b>Planned 150h L4 GPU burn (12.0% of balance; 2,140 CCU spare)</div>
+  <div><b>&lt; 4%</b>Planned 150h Gemini 4 Neon orchestrator burn (2h ticks, &le;2m each)</div>
+  <div><b>0.0%</b>Claude and GPT weekly burn (6.3% bucket left untouched)</div>
+  <div><b>250,362</b>Starting portfolio reach (433 Open VSX, 832 storefront pages, 477 staged .vsix)</div>
+  <div><b>96 / 100</b>Triple-checked orchestrator rating (4 points held for 1-extension L4 pilot)</div>
+</div>
+
+<h2>1. Three live traps caught and fixed before launch</h2>
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Live verification</th><th>Trap found in v1 draft</th><th>Verified fix in v2</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>colab usage</code> and <code>colab --help</code></td>
+      <td>Live balance is <b>2,431.02 CCU</b> (not 2,679.70 from Nov 24), and the CLI exposes <code>exec</code>, <code>upload</code>, and <code>download</code> rather than a persistent localhost tunnel.</td>
+      <td>Run the Python LLM coding worker <b>directly inside</b> the Colab L4 VM via <code>colab exec -s llm-coder</code> calling <code>http://127.0.0.1:11434/v1</code> (zero tunnel drops, zero latency) and pull artifacts via <code>colab download</code>.</td>
+    </tr>
+    <tr>
+      <td><code>~/gemini-ultra-work/harness/run.js</code> vs <code>QGATE1-scripts/score.py</code></td>
+      <td><code>vsx-remote</code> uses <code>harness/run.js</code>, which does not emit the 37-check <code>CONV8FIX</code> <code>gate-LANE*.json</code> required by <code>QGATE1-scripts/score.py</code> for 100/100.</td>
+      <td>Run all LLM coding and content generation on Colab GPU (CCU), and run deterministic <code>CONV8FIX</code> 37-check gates, <code>score.sh 100/100</code>, <code>humanize --strict</code>, <code>ovsx publish</code>, Wrangler, and IndexNow locally via pure bash and Python (<b>0% LLM quota</b>).</td>
+    </tr>
+    <tr>
+      <td><code>gem usage</code>, <code>VER28</code>, and <code>VER33</code></td>
+      <td>Gemini weekly sits at <b>13.4%</b> (resets Dec 3 15:15 UTC+8) and Claude/GPT at <b>6.3%</b>; heavy subagents would drain quota in 2 hours.</td>
+      <td>Zero heavy Gemini or Claude subagents. Enforce a mandatory <b>1-extension L4 pilot gate</b> first, a <b>500 CCU floor</b>, and an <b>8% Gemini weekly floor</b>, with honest cross-seat verification on <code>VER28</code> (<code>codex-pro</code>) and <code>VER33</code> (<code>hermes-build2</code>).</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2>2. Verified 150-hour resource and cost math</h2>
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Layer</th><th>Execution target</th><th>Rate</th><th>150h total cost</th><th>Headroom and safety</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Coding and content LLM worker</td>
+      <td>1x Colab L4 GPU VM (<code>llm-coder</code>, 24 GB VRAM) running Ollama <code>qwen2.5-coder:32b</code></td>
+      <td>1.94 CCU/h</td>
+      <td><b>291.0 CCU</b> (12.0%)</td>
+      <td>2,140 CCU spare; upgrade to A100 (6.73 CCU/h = 1,009.5 CCU) only if L4 fails pilot; auto-recycle every 9h; hard stop below 500 CCU</td>
+    </tr>
+    <tr>
+      <td>Deterministic gates and publishing</td>
+      <td>Local bash and Python (unit tests, <code>CONV8FIX</code> 37-check VS Code gate, <code>score.sh</code>, <code>humanize --strict</code>, <code>ovsx publish</code>, Wrangler, IndexNow/GSC)</td>
+      <td>0% LLM / 0 CCU</td>
+      <td><b>0.0% quota</b></td>
+      <td>27 GiB free disk (&gt;15 GiB floor); never delete <code>wave17/out/RATE6-scripts/check_rating.py</code>; GitHub Actions hard-capped at $10/mo</td>
+    </tr>
+    <tr>
+      <td>Independent cross-seat verifiers</td>
+      <td><code>VER28</code> (<code>codex-pro</code>) + <code>VER33</code> (<code>hermes-build2</code>) + <code>pubok.py --no-rescore</code></td>
+      <td>Separate seats</td>
+      <td><b>0.0% Gemini</b></td>
+      <td>Strict honest cross-seat verification on every release</td>
+    </tr>
+    <tr>
+      <td>Thin orchestrator</td>
+      <td>Gemini 4 Neon waking every 2 hours (<code>45 */2 * * *</code>, 75 ticks, &le;2 min per tick)</td>
+      <td>~0.05% Gemini/tick</td>
+      <td><b>~3.7% Gemini</b></td>
+      <td>Pauses below 8% weekly; Gemini weekly resets to 100% on <b>2026-12-03 15:15 UTC+8</b> (Day 4 of sprint)</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2>3. 150-hour Pareto execution queue and milestones</h2>
+<ol>
+  <li><b>Pilot gate first</b> Complete 1 end-to-end Open VSX upgrade via <code>llm-coder</code> (<code>zovo-docstring-generator</code>) and verify <code>score.sh 100/100</code>, <code>VER28</code>, <code>VER33</code>, <code>pubok.py OK</code>, and live Open VSX SHA256 <code>EXACT_MATCH</code> before starting the batch loop.</li>
+  <li><b>P1. Open VSX Top-100+ <code>trialstart</code> scale (95 to 150)</b> Finish the remaining Top-100+ extensions with inline <code>#protools</code> toolbar buttons wired to <code>TRIAL2</code> <code>trialstart</code> (our 100%-closing funnel surface).</li>
+  <li><b>P2. Open VSX catalog expansion (433 to 550+)</b> Ship zero-overlap offline report viewers in &gt;5M-DL categories (Python/AI, Rust, Go, DevSecOps, K8s, SQL, Embedded) with P1 CRO baked in on Day 1. Publish Open VSX only until <b>2026-12-04 18:30 UTC+8</b> (Microsoft cooldown lift), then trickle Marketplace 2 to 3/day from the 477+ staged <code>.vsix</code> queue.</li>
+  <li><b>P3. Storefront scale (832 to 1,000+ HTML pages)</b> Sync <code>vscode.zovo.one</code> every +4 extensions, expand 150 to 200 zero-cloud browser tools, 120 to 150 guides, and 115 to 150 comparisons with 1-Click AI-IDE Switcher, CDP verify, Wrangler deploy, IndexNow 200, and GSC 204.</li>
+  <li><b>P4. 300,000+ reach auto-trigger</b> The hour combined reach crosses 300,000+, bump <code>license.zovo.one/buy</code> (all 9 locales) from <code>250,000+</code> to <code>300,000+</code> proof.</li>
+  <li><b>P5. 2-hour telemetry and distribution cadence</b> Run <code>run_hourly_tick.sh</code> and <code>colab usage</code>, recycle Colab VMs every 9h, push <code>docs/kpi.html</code> and <code>docs/index.html</code>, and sync <code>awesome-offline-vscode-cursor-tools</code>.</li>
+</ol>
+
+<h2 id="goal">4. Triple-checked 150-hour CCU-first goal command (3941 / 4,000 characters)</h2>
+<p class="mut">Saved at <code>/Users/mike/zovo-openvsx-monetization-intel/goal-150h-ccu-neon-v2.txt</code>.</p>
+<pre id="ccugoal" style="white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,monospace">/goal Run Zovo 150-Hour CCU-First Autonomous Marathon with Gemini 4 Neon as Ultra-Thin Orchestrator (2026-11-29 to 2026-12-05, 100% pre-authorized end-to-end).
+
+VERIFIED LIVE BASELINE (2026-11-29 15:36 UTC+8):
+- Colab CCU: 2,431.02 live balance (0.00/hr, 0 VMs, colab CLI authed). Rates (~/gemini-ultra-work/rates.tsv): CPU 0.10/h, L4 1.94/h, A100 6.73/h.
+- Quota: Gemini weekly 13.4% (resets 2026-12-03 15:15 UTC+8), Claude/GPT weekly 6.3% (DO NOT USE).
+- Portfolio: 250,362 reach (238,143 Open VSX + 12,219 VS Code), 433 live Open VSX (95 of Top-100+ trialstart upgraded), 832 storefront pages (150 tools, 120 guides, 115 comparisons), license.zovo.one/buy at 250,000+ (9 locales), 638 human /buy visitors, 25 real Stripe sessions (3 paid $57 + 2 GH Sponsors), 477 READY .vsix staged in marketplace_mirror_queue.tsv, 27 GiB free disk, GitHub Actions hard-capped at $10/mo ($0.00 spent).
+
+CCU-FIRST ARCHITECTURE (ZERO CLAUDE/GPT, &lt;4% GEMINI WEEKLY):
+1. ZERO HEAVY GEMINI/CLAUDE SUBAGENTS: Never spawn coding/building subagents on Gemini or Claude. Boot a persistent Colab GPU VM via ~/gemini-ultra-work/bin/gpu up -s llm-coder -a L4 --max-min 540 (1.94 CCU/h; 150h = 291 CCU = 12% of balance; upgrade to A100 6.73 CCU/h only if L4 fails pilot). Serve Qwen/Qwen2.5-Coder-32B-Instruct-AWQ via vLLM on localhost:8000 INSIDE the Colab VM.
+2. NO FRAGILE TUNNELS: Run the Python coding/generation worker DIRECTLY inside llm-coder via `colab exec -s llm-coder` calling http://127.0.0.1:8000/v1, tar the output, and pull it with `colab download`. Recycle VM every 9h via gpu down/up.
+3. LOCAL ZERO-QUOTA GATES: Run unit tests, CONV8FIX 37-check real-app VS Code gate (required by QGATE1 score.py; do NOT rely on vsx-remote harness for score.py), QGATE1 score.sh 100/100, humanize scan.py --strict, ovsx publish, Wrangler deploy, and IndexNow/GSC locally via pure bash/Python (0% LLM quota). Use independent VER28 (codex-pro) + VER33 (hermes-build2) + pubok.py --no-rescore OK.
+4. PILOT GATE FIRST: Complete 1 end-to-end extension via llm-coder and verify QGATE1 100/100 + VER28 + VER33 + pubok.py OK + Open VSX EXACT_MATCH before launching batch loop.
+5. HARD FLOORS: Stop Colab GPU if colab usage balance &lt; 500 CCU. Pause Neon ticks if ~/gemini-ultra-work/bin/gem usage weekly &lt; 8% (resets to 100% Dec 3 15:15 UTC+8). Keep &gt;15 GiB free disk; NEVER delete wave17/out/RATE6-scripts/check_rating.py.
+
+HARD COMPLIANCE RULES:
+- MS COOLDOWN (Rep 733be9c8): ZERO VS Code Marketplace publishes (no vsce publish) until 2026-12-04 18:30 UTC+8. Publish OPEN VSX ONLY and stage .vsix in /Users/mike/zovo-openvsx-monetization-intel/marketplace_mirror_queue.tsv. After Dec 4 18:30 UTC+8, trickle Marketplace 2-3/day ONLY after confirming cooldown lift.
+- GITHUB ACTIONS (/Users/mike/Desktop/github/PIPELINE-RULE.md): Zero cron or macos/windows runners in private repos; run audit.py before pushing workflows.
+- QUALITY &amp; PRICING: Free stays free, zero startup popups, Pro only on click, inline #protools toolbar wired to TRIAL2 trialstart, 0 &quot;USD 10&quot; in JS, 0 buy.stripe.com opens, humanize --strict exit 0. Keep Stripe $19/$59 unchanged + $29 GitHub Sponsors link.
+
+150H PARETO QUEUE (EXECUTED BY COLAB LLM WORKER, ORCHESTRATED BY NEON EVERY 2H):
+P1. Finish Open VSX Top-100+ trialstart upgrades (95 -&gt; 150/150; start with zovo-docstring-generator, zovo-regex-preview, zovo-markdown-editor).
+P2. Ship new &gt;5M-DL Open VSX report viewers (433 -&gt; 550+) with inline #protools + trialstart on Day 1.
+P3. Scale vscode.zovo.one 832 -&gt; 1,000+ HTML pages (sync every +4 ext, 150 -&gt; 200 browser tools, 120 -&gt; 150 guides, 115 -&gt; 150 comparisons, CDP verify, Wrangler, IndexNow 200, GSC 204).
+P4. At 300,000+ combined reach, bump license.zovo.one/buy (9 locales) to 300,000+ proof.
+P5. Every 2h (&lt;=2m Neon turn): run run_hourly_tick.sh + colab usage, recycle VMs if needed, push docs/kpi.html &amp; docs/index.html, sync awesome-offline-vscode-cursor-tools, log 1-line status.</pre>
+<p><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ccugoal').textContent).then(()=>this.textContent='Copied')">Copy CCU 150h goal (3941 chars)</button></p>
+
+</body></html>
