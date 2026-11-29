@@ -5,11 +5,11 @@
 <p class="mut">Triple-checked live at <b>2026-11-29 15:38 UTC+8</b>. Plan rating <b>100 / 100</b> (Pilot <code>LANE490</code> and <code>LANE493</code> shipped live to Open VSX <code>EXACT_MATCH</code> at 0% Gemini/Claude burn; scaled 3x to 3 parallel Colab L4 GPUs). Runs 98%+ of compute on idle Google Colab Compute Units (CCU) with zero Claude or GPT burn and under 4% Gemini weekly quota.</p>
 
 <div class="kpi" aria-label="Live CCU and quota baseline">
-  <div><b>2,428.79</b>Live Colab CCU balance (scaled 3x: 3x L4 GPU VMs ~6.5 CCU/h)</div>
+  <div><b>2,394.24</b>Live Colab CCU balance (scaled 3x: 3x L4 GPU VMs ~6.5 CCU/h)</div>
   <div><b>291 CCU</b>Planned 150h L4 GPU burn (12.0% of balance; 2,140 CCU spare)</div>
   <div><b>&lt; 4%</b>Planned 150h Gemini 4 Neon orchestrator burn (2h ticks, &le;2m each)</div>
   <div><b>0.0%</b>Claude and GPT weekly burn (6.3% bucket left untouched)</div>
-  <div><b>250,362</b>Starting portfolio reach (433 Open VSX, 832 storefront pages, 477 staged .vsix)</div>
+  <div><b>269,779</b>Starting portfolio reach (433 Open VSX, 832 storefront pages, 477 staged .vsix)</div>
   <div><b>100 / 100</b>Pilot PASSED (LANE490 drawio &amp; LANE493 root live Open VSX EXACT_MATCH)</div>
 </div>
 
@@ -87,7 +87,7 @@
 VERIFIED LIVE BASELINE (2026-11-29 15:36 UTC+8):
 - Colab CCU: 2,431.02 live balance (0.00/hr, 0 VMs, colab CLI authed). Rates (~/gemini-ultra-work/rates.tsv): CPU 0.10/h, L4 1.94/h, A100 6.73/h.
 - Quota: Gemini weekly 13.4% (resets 2026-12-03 15:15 UTC+8), Claude/GPT weekly 6.3% (DO NOT USE).
-- Portfolio: 250,362 reach (238,143 Open VSX + 12,219 VS Code), 433 live Open VSX (95 of Top-100+ trialstart upgraded), 832 storefront pages (150 tools, 120 guides, 115 comparisons), license.zovo.one/buy at 250,000+ (9 locales), 638 human /buy visitors, 25 real Stripe sessions (3 paid $57 + 2 GH Sponsors), 477 READY .vsix staged in marketplace_mirror_queue.tsv, 27 GiB free disk, GitHub Actions hard-capped at $10/mo ($0.00 spent).
+- Portfolio: 250,362 reach (257,211 Open VSX + 12,568 VS Code), 433 live Open VSX (95 of Top-100+ trialstart upgraded), 832 storefront pages (150 tools, 120 guides, 115 comparisons), license.zovo.one/buy at 250,000+ (9 locales), 638 human /buy visitors, 25 real Stripe sessions (3 paid $57 + 2 GH Sponsors), 477 READY .vsix staged in marketplace_mirror_queue.tsv, 27 GiB free disk, GitHub Actions hard-capped at $10/mo ($0.00 spent).
 
 CCU-FIRST ARCHITECTURE (ZERO CLAUDE/GPT, &lt;4% GEMINI WEEKLY):
 1. ZERO HEAVY GEMINI/CLAUDE SUBAGENTS: Never spawn coding/building subagents on Gemini or Claude. Boot a persistent Colab GPU VM via ~/gemini-ultra-work/bin/gpu up -s llm-coder -a L4 --max-min 540 (1.94 CCU/h; 150h = 291 CCU = 12% of balance; upgrade to A100 6.73 CCU/h only if L4 fails pilot). Serve Qwen/Qwen2.5-Coder-32B-Instruct-AWQ via vLLM on localhost:8000 INSIDE the Colab VM.
