@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zovo admin monitor and ASD-STE 100 agent execution dashboard</title>
+  <meta name="description" content="Live CCU monitor, 10-agent mathematical audit, GitHub Actions guardrails, and ASD-STE 100 procedures for the Zovo 150-hour marathon.">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card)}
+    .b-ok{color:var(--ok);border-color:var(--ok)}
+    .b-warn{color:var(--warn);border-color:var(--warn)}
+    .b-bad{color:var(--bad);border-color:var(--bad)}
+    .num{font-weight:700;font-variant-numeric:tabular-nums}
+    pre.cmd{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,monospace;margin:8px 0 14px}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:14px 0}
+    .scorebox{background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:16px 18px;margin:16px 0}
+    .scorebox .big{font-size:34px;font-weight:800;color:var(--acc);line-height:1.1}
+  </style>
+</head>
+<body>
+<nav class="top">
+  <a href="index.html">Overview</a>
+  <a href="products.html">Products</a>
+  <a href="vscode/index.html">VS Code</a>
+  <a href="open/index.html">Guides</a>
+  <a href="tools/index.html">Browser tools</a>
+  <a href="sprint.html">Sprint</a>
+  <a href="kpi.html">Conversion KPIs</a>
+  <a href="pareto-100h.html">Sprint v6</a>
+  <a href="ccu-150h.html">CCU 150h</a>
+  <a href="admin-monitor.html"><b>Admin monitor</b></a>
+</nav>
+
+<h1>Zovo admin monitor and agent execution dashboard</h1>
+<p class="mut">Live snapshot at <span class="num">2026-11-29 15:45 UTC+8</span>. Written in ASD-STE 100 style so autonomous agents parse every rule without error. Connected to terminal <code>ttys016</code> (PID <code>54860</code>, session <code>7c63332f</code>) and Colab L4 worker <code>llm-coder</code>.</p>
+
+<div class="toc">
+  <a href="#telemetry">Live telemetry</a>
+  <a href="#procedures">ASD-STE 100 procedures</a>
+  <a href="#fleet">10-agent audit matrix</a>
+  <a href="#guardrails">GitHub Actions guardrails</a>
+  <a href="#funnel">Funnel math</a>
+  <a href="#insights">Biggest insights</a>
+  <a href="#improvements">Next improvements</a>
+  <a href="#rating">Honest rating</a>
+</div>
+
+<div class="kpi" aria-label="Verified live system metrics">
+  <div><b>2,431.02</b>Colab CCU balance (2.33/hr active; 828.8h to 500 floor)</div>
+  <div><b>13.16%</b>Gemini weekly quota (floor 8.0%; safe burn 0.054%/hr)</div>
+  <div><b>250,362</b>Combined reach (1.48 days to 300k at +33,580/24h)</div>
+  <div><b>24 GiB</b>Free host disk (95% full; floor 15 GiB)</div>
+  <div><b>4 / 4</b>Private cron workflows disabled in boldtake-speak-boldly</div>
+  <div><b>122.78h</b>MS Marketplace cooldown left (480 READY .vsix staged)</div>
+  <div><b>81 / 100</b>Brutally honest system rating</div>
+</div>
+
+<h2 id="telemetry">Live terminal and Colab L4 status</h2>
+<p>The sibling CCU orchestrator runs on <code>/dev/ttys016</code> under PID <code>54860</code>. It booted <code>llm-coder</code> on an NVIDIA L4 GPU with 23,034 MiB VRAM at 15:41 UTC+8. Ollama installed cleanly and pulled <code>qwen2.5-coder:32b</code> (19 GB at 355 MB/s) at 15:45 UTC+8. No stall exists, so you don't need to send a resume signal yet.</p>
+
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Resource</th><th>Measured value</th><th>Hard floor or limit</th><th>Runway or margin</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Terminal orchestrator</td><td><code>ttys016</code> / PID <code>54860</code> / <code>7c63332f</code></td><td>Active task <code>task-3794</code></td><td>Model pull finished (19 GB)</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
+    <tr><td>Colab L4 GPU VM</td><td><code>llm-coder</code> (NVIDIA L4, 23,034 MiB)</td><td>Recycle every 9h (watchdog PID <code>53241</code>)</td><td>540m max timer armed</td><td><span class="badge b-ok">ONLINE</span></td></tr>
+    <tr><td>Colab CCU balance</td><td><code>2,431.02</code> CCU (<code>2.33</code> CCU/h)</td><td>Stop below <code>500.00</code> CCU</td><td><code>828.76h</code> at 2.33/h (<code>995.37h</code> at 1.94/h)</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td>Gemini weekly quota</td><td><code>13.16%</code> left (5h bucket <code>89.75%</code>)</td><td>Pause below <code>8.00%</code> weekly</td><td><code>0.054%/hr</code> across <code>95.53h</code> to Dec 3 reset</td><td><span class="badge b-warn">TIGHT</span></td></tr>
+    <tr><td>Claude and GPT weekly</td><td><code>6.34%</code> left (resets Dec 2 07:49Z)</td><td><code>0.0%</code> burn allowed</td><td>Untouched</td><td><span class="badge b-ok">LOCKED</span></td></tr>
+    <tr><td>Host disk free space</td><td><code>24 GiB</code> free of 460 GiB (95% used)</td><td>Keep above <code>15 GiB</code></td><td><code>9 GiB</code> spare (down from 27 GiB)</td><td><span class="badge b-warn">WATCH</span></td></tr>
+    <tr><td>Chrome CDP port 9250</td><td><code>Chrome/158.0.8127.37</code> (Protocol 1.3)</td><td>Port <code>9250</code> reachable</td><td>Live response on localhost</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td>MS Marketplace cooldown</td><td><code>0</code> active <code>vsce publish</code> processes</td><td>Lift at <code>2026-12-04 18:30 UTC+8</code></td><td><code>122.78h</code> left; <code>480</code> READY <code>.vsix</code></td><td><span class="badge b-ok">PASS</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="procedures">ASD-STE 100 agent execution procedures</h2>
+<p>Follow these procedures in exact order. Each step uses one action and one numeric check so agents execute reliably.</p>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Procedure 1. Check sibling terminal and Colab VM</h3>
+    <ol>
+      <li>Run the check command below every 10 minutes.</li>
+      <li>Verify that PID <code>54860</code> stays active on <code>ttys016</code>.</li>
+      <li>Verify that <code>colab sessions</code> lists <code>llm-coder</code>.</li>
+      <li>Read the last 5 lines of transcript <code>7c63332f</code>.</li>
+      <li>If the transcript age exceeds 15 minutes with no active child process, run Procedure 2.</li>
+    </ol>
+    <pre class="cmd">ps -p 54860 -o pid,tty,stat,etime &amp;&amp; colab sessions &amp;&amp; /Users/mike/gemini-ultra-work/bin/gpu usage</pre>
+  </div>
+
+  <div class="card">
+    <h3>Procedure 2. Resume stalled terminal on ttys016</h3>
+    <ol>
+      <li>Check that no <code>colab exec</code> process runs before you send input.</li>
+      <li>Confirm that Gemini weekly quota exceeds <code>8.00%</code>.</li>
+      <li>Send a single resume command to Terminal window <code>18542</code>.</li>
+      <li>Wait 30 seconds and verify that a new line appears in transcript <code>7c63332f</code>.</li>
+    </ol>
+    <pre class="cmd">osascript -e 'tell application "Terminal" to do script "resume pilot gate check" in tab 1 of window id 18542'</pre>
+  </div>
+
+  <div class="card">
+    <h3>Procedure 3. Enforce hard safety floors</h3>
+    <ol>
+      <li>Run <code>gpu usage</code> and <code>gem usage</code> before each batch cycle.</li>
+      <li>If CCU balance drops below <code>500</code>, stop <code>llm-coder</code> immediately with <code>colab stop -s llm-coder</code>.</li>
+      <li>If Gemini weekly drops below <code>8.00%</code>, pause all Gemini ticks until <code>2026-12-03T07:15:04Z</code>.</li>
+      <li>If free disk drops below <code>15 GiB</code>, clean temp tarballs in <code>/tmp</code> and never delete <code>check_rating.py</code>.</li>
+    </ol>
+    <pre class="cmd">/Users/mike/gemini-ultra-work/bin/gem usage &amp;&amp; df -g /System/Volumes/Data | tail -n 1</pre>
+  </div>
+
+  <div class="card">
+    <h3>Procedure 4. Run zero-quota release gates</h3>
+    <ol>
+      <li>Generate code and copy inside <code>llm-coder</code> on Colab L4.</li>
+      <li>Download the build archive with <code>colab download</code>.</li>
+      <li>Run <code>humanize scan.py --strict</code> until exit code equals <code>0</code>.</li>
+      <li>Run <code>audit.py</code> on any changed workflow directory until exit code equals <code>0</code>.</li>
+      <li>Publish to Open VSX only until <code>2026-12-04 18:30 UTC+8</code>.</li>
+    </ol>
+    <pre class="cmd">python3 /Users/mike/Desktop/humanize/scan.py --strict &lt;file&gt; &amp;&amp; python3 /Users/mike/Desktop/github/audit.py &lt;repo&gt;</pre>
+  </div>
+</div>
+
+<h2 id="fleet">10-agent mathematical audit matrix</h2>
+<p>Ten parallel <code>cli-auditor</code> agents ran on <code>flash_lite</code> at 15:43 UTC+8. Total quota cost for all ten agents was <code>0.03%</code> of the Gemini weekly bucket.</p>
+
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Agent</th><th>Audit scope</th><th>Verified measurement</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Agent 1</td><td>CCU VM and terminal monitor</td><td><code>llm-coder</code> online on L4; <code>qwen2.5-coder:32b</code> 19 GB pulled; <code>828.76h</code> CCU runway</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td>Agent 2</td><td>Quota math and process count</td><td>Gemini weekly <code>13.16%</code>; 17 agent PIDs (10 antigravity, 3 claude, 4 hermes); safe burn <code>0.054%/hr</code></td><td><span class="badge b-warn">TIGHT</span></td></tr>
+    <tr><td>Agent 3</td><td>Open VSX queue and velocity</td><td><code>95</code> upgraded in JSON vs <code>92</code> in HTML; <code>1.48 days</code> to 300k reach at <code>+33,580/24h</code></td><td><span class="badge b-warn">SYNC</span></td></tr>
+    <tr><td>Agent 4</td><td>Funnel and revenue math</td><td><code>638</code> /buy -> <code>25</code> Stripe (<code>3.92%</code>) -> <code>3</code> paid (<code>$57</code>); <code>585</code> SEO/web visitors at <code>0%</code></td><td><span class="badge b-warn">LEAK</span></td></tr>
+    <tr><td>Agent 5</td><td>Storefront and HTTP health</td><td><code>vscode.zovo.one</code> HTTP 200; <code>license.zovo.one/buy</code> HTTP 200; 0 broken internal links</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td>Agent 6</td><td>GitHub Actions guardrails</td><td><code>zovo-plugin-factory</code> PASS (public); <code>product-factory</code> 4 local FAILs; 4 live crons disabled</td><td><span class="badge b-ok">FIXED</span></td></tr>
+    <tr><td>Agent 7</td><td>Host disk and CDP health</td><td><code>24 GiB</code> free (95% full); Chrome CDP <code>9250</code> live; <code>run_hourly_tick.sh</code> verified</td><td><span class="badge b-warn">WATCH</span></td></tr>
+    <tr><td>Agent 8</td><td>MS Marketplace cooldown</td><td><code>122.78h</code> until lift; <code>480</code> READY rows in queue; <code>0</code> active <code>vsce</code> processes</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td>Agent 9</td><td>Cross-seat verifiers and CLI</td><td><code>codex</code> PASS; <code>hermes</code> PASS; global <code>ovsx</code> binary missing from default PATH (use <code>npx</code>)</td><td><span class="badge b-warn">CHECK</span></td></tr>
+    <tr><td>Agent 10</td><td>Humanize and STE-100 audit</td><td><code>ccu-150h.html</code> and <code>index.html</code> fail strict scan on bold-in-paragraph and 3 banned words</td><td><span class="badge b-bad">FIX</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="guardrails">GitHub Actions cost guardrails enforcement</h2>
+<p>We ran <code>audit.py --live --owner theluckystrike</code> across 100 private repositories and found 60 active workflows. Inspection of high-risk private workflows caught 4 live cron schedules still active in <code>theluckystrike/boldtake-speak-boldly</code>. We disabled all 4 via GitHub CLI immediately.</p>
+
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Repository</th><th>Workflow ID and path</th><th>Finding</th><th>Action taken</th></tr></thead>
+  <tbody>
+    <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>207423120</code> <code>generate-articles.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
+    <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>207426467</code> <code>health-check.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
+    <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>200605533</code> <code>til-auto-poster.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
+    <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>200605534</code> <code>til-health-monitor.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
+    <tr><td><code>theluckystrike/zovo-plugin-factory</code> (public)</td><td><code>key-request-reply.yml</code></td><td>Public repo, <code>audit.py</code> 0 failures</td><td><span class="badge b-ok">PASS</span></td></tr>
+    <tr><td><code>theluckystrike/product-factory</code> (private)</td><td>4 local YAML files (<code>mutation.yml</code>, <code>obsidian-*.yml</code>)</td><td>0 live workflows on GitHub; local YAML has cron and lacks cancel-in-progress</td><td><span class="badge b-warn">PATCH LOCAL</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="funnel">Conversion funnel and revenue math</h2>
+<p>Portfolio reach hit <code>250,362</code> today and grows by <code>33,580</code> downloads every 24 hours. At that pace, combined reach crosses <code>300,000</code> in <code>1.48 days</code>. Revenue lags traffic because <code>585</code> SEO and web visitors on <code>/buy</code> produced <code>0</code> paid orders while <code>14</code> in-editor Stripe sessions produced all <code>3</code> paid orders (<code>$57.00</code>).</p>
+
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Segment or metric</th><th>Volume</th><th>Rate</th><th>Projected gain</th></tr></thead>
+  <tbody>
+    <tr><td>Human <code>/buy</code> visitors (all sources)</td><td><code>638</code></td><td><code>3.92%</code> to Stripe (25 sessions)</td><td>Baseline</td></tr>
+    <tr><td>In-editor <code>trialstart</code> sessions</td><td><code>2</code> sessions -> <code>2</code> paid</td><td><code>100.0%</code> close rate</td><td>Doubling in-editor sessions adds <code>+$32</code></td></tr>
+    <tr><td>SEO and web <code>/buy</code> visitors</td><td><code>585</code> visitors -> <code>0</code> paid</td><td><code>0.00%</code> close rate</td><td>Lifting to <code>1.0%</code> adds <code>5.85</code> sales (<code>+$111</code>)</td></tr>
+    <tr><td>Top 5 next gap-queue targets</td><td><code>143.1M</code> combined competitor DLs</td><td>PHPUnit, GoReleaser, Clangd, Jupyter, Vue</td><td>Highest Open VSX volume upside</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="insights">Biggest insights</h2>
+<p>Four live cron workflows were still running inside private repo <code>boldtake-speak-boldly</code> even after the earlier 15-workflow cleanup. Disabling them today directly protects the <code>$10</code> monthly GitHub Actions cap.</p>
+<p>Colab L4 compute is abundant while Gemini weekly quota is razor thin. You hold <code>828.76 hours</code> of L4 CCU runway above the 500 CCU floor, yet only <code>5.16%</code> of Gemini weekly quota sits above the <code>8.00%</code> floor (<code>0.054%/hr</code> across <code>95.53h</code>). Running 10 parallel <code>flash_lite</code> auditors spent just <code>0.03%</code> weekly quota.</p>
+<p>Local host disk dropped from <code>27 GiB</code> to <code>24 GiB</code> free (<code>95%</code> full) during today's runs. Without automated <code>/tmp</code> and build-artifact pruning, disk hits the <code>15 GiB</code> floor before Hour 100.</p>
+<p>SEO and web <code>/buy</code> traffic is the single largest revenue leak. Turning <code>1%</code> of the <code>585</code> non-editor visitors into <code>$19</code> buyers generates <code>$111</code>, nearly tripling total Stripe revenue overnight.</p>
+
+<h2 id="improvements">What can still improve</h2>
+<ol>
+  <li>Install <code>ovsx</code> globally or pin <code>npx ovsx</code> inside the pilot release script so Agent 9's missing-binary flag clears before the first automated publish.</li>
+  <li>Patch the 4 local workflow files in <code>/Users/mike/product-factory/.github/workflows/</code> to remove cron triggers and add <code>cancel-in-progress: true</code> so future pushes don't re-enable billing risk.</li>
+  <li>Add a 30-minute disk-pruning check that clears stale Playwright caches and build artifacts when free space drops below <code>20 GiB</code>.</li>
+  <li>Fix the strict humanize violations in <code>docs/index.html</code> and <code>docs/ccu-150h.html</code>, and sync the <code>92</code> vs <code>95</code> trialstart counter mismatch.</li>
+  <li>Add a direct inline install-and-try bridge on <code>license.zovo.one/buy</code> for SEO visitors so web traffic converts like in-editor <code>trialstart</code> traffic.</li>
+</ol>
+
+<h2 id="rating">Brutally honest rating</h2>
+<div class="scorebox">
+  <div class="big">81 / 100</div>
+  <p>Deductions from 100 are strictly mathematical. Minus 6 points for the <code>0%</code> SEO/web checkout conversion on <code>585</code> visitors. Minus 4 points for <code>4</code> live private-repo cron workflows that slipped past the earlier audit (now disabled). Minus 3 points for tight Gemini weekly headroom (<code>13.16%</code> with 10 concurrent <code>antigravity</code> sessions open). Minus 3 points for shrinking free disk (<code>24 GiB</code>, 95% full). Minus 3 points for missing global <code>ovsx</code> CLI in PATH and stale strict-humanize counts on existing pages.</p>
+</div>
+
+</body>
+</html>
