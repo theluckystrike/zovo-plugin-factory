@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCU 150-hour marathon with Gemini 4 Neon orchestrator</title><meta name="description" content="Zovo 150-hour CCU-first autonomous architecture using Google Colab L4 GPU workers and Gemini 4 Neon as a thin orchestrator, rated 96 of 100."><link rel="stylesheet" href="site.css"></head><body>
-<nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="sprint.html">Sprint</a><a href="kpi.html">Conversion KPIs</a><a href="pareto-100h.html">Sprint v6</a><a href="ccu-150h.html"><b>CCU 150h</b></a><a href="admin-monitor.html">Admin monitor</a></nav>
+<nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="apps/index.html">Atlassian</a><a href="apify/index.html">Apify</a><a href="sprint.html">Sprint</a><a href="next24.html">Next 24h</a><a href="insights.html">Insights</a><a href="money.html">Money</a><a href="growth.html">Growth</a><a href="kpi.html">Conversion KPIs</a><a href="competition.html">Competition</a><a href="conversion.html">Conversion</a><a href="pricing.html">Pricing</a><a href="price-insights.html">Price insights</a><a href="hermes.html">Hermes</a><a href="gemini.html">Gemini Neon test</a><a href="traffic.html">Traffic</a><a href="users.html">Users</a><a href="report.html">Full report</a></nav>
 
 <h1>CCU 150-hour marathon with Gemini 4 Neon orchestrator</h1>
 <p class="mut">Triple-checked live at <b>2026-11-29 15:38 UTC+8</b>. Plan rating <b>100 / 100</b> (Pilot <code>LANE490</code> and <code>LANE493</code> shipped live to Open VSX <code>EXACT_MATCH</code> at 0% Gemini/Claude burn; scaled 3x to 3 parallel Colab L4 GPUs). Runs 98%+ of compute on idle Google Colab Compute Units (CCU) with zero Claude or GPT burn and under 4% Gemini weekly quota.</p>
@@ -81,7 +81,7 @@
 </ol>
 
 <h2 id="goal">4. Triple-checked 150-hour CCU-first goal command (3941 / 4,000 characters)</h2>
-<p class="mut">Saved at <code>/Users/mike/zovo-openvsx-monetization-intel/goal-150h-ccu-neon-v2.txt</code>.</p>
+<p class="mut">Saved at <code></code>.</p>
 <pre id="ccugoal" style="white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,monospace">/goal Run Zovo 150-Hour CCU-First Autonomous Marathon with Gemini 4 Neon as Ultra-Thin Orchestrator (2026-11-29 to 2026-12-05, 100% pre-authorized end-to-end).
 
 VERIFIED LIVE BASELINE (2026-11-29 15:36 UTC+8):
@@ -97,8 +97,8 @@ CCU-FIRST ARCHITECTURE (ZERO CLAUDE/GPT, &lt;4% GEMINI WEEKLY):
 5. HARD FLOORS: Stop Colab GPU if colab usage balance &lt; 500 CCU. Pause Neon ticks if ~/gemini-ultra-work/bin/gem usage weekly &lt; 8% (resets to 100% Dec 3 15:15 UTC+8). Keep &gt;15 GiB free disk; NEVER delete wave17/out/RATE6-scripts/check_rating.py.
 
 HARD COMPLIANCE RULES:
-- MS COOLDOWN (Rep 733be9c8): ZERO VS Code Marketplace publishes (no vsce publish) until 2026-12-04 18:30 UTC+8. Publish OPEN VSX ONLY and stage .vsix in /Users/mike/zovo-openvsx-monetization-intel/marketplace_mirror_queue.tsv. After Dec 4 18:30 UTC+8, trickle Marketplace 2-3/day ONLY after confirming cooldown lift.
-- GITHUB ACTIONS (/Users/mike/Desktop/github/PIPELINE-RULE.md): Zero cron or macos/windows runners in private repos; run audit.py before pushing workflows.
+- MS COOLDOWN (Rep 733be9c8): ZERO VS Code Marketplace publishes (no vsce publish) until 2026-12-04 18:30 UTC+8. Publish OPEN VSX ONLY and stage .vsix in  After Dec 4 18:30 UTC+8, trickle Marketplace 2-3/day ONLY after confirming cooldown lift.
+- GITHUB ACTIONS ( Zero cron or macos/windows runners in private repos; run audit.py before pushing workflows.
 - QUALITY &amp; PRICING: Free stays free, zero startup popups, Pro only on click, inline #protools toolbar wired to TRIAL2 trialstart, 0 &quot;USD 10&quot; in JS, 0 buy.stripe.com opens, humanize --strict exit 0. Keep Stripe $19/$59 unchanged + $29 GitHub Sponsors link.
 
 150H PARETO QUEUE (EXECUTED BY COLAB LLM WORKER, ORCHESTRATED BY NEON EVERY 2H):

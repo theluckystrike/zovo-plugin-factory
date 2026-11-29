@@ -19,18 +19,7 @@
   </style>
 </head>
 <body>
-<nav class="top">
-  <a href="index.html">Overview</a>
-  <a href="products.html">Products</a>
-  <a href="vscode/index.html">VS Code</a>
-  <a href="open/index.html">Guides</a>
-  <a href="tools/index.html">Browser tools</a>
-  <a href="sprint.html">Sprint</a>
-  <a href="kpi.html">Conversion KPIs</a>
-  <a href="pareto-100h.html">Sprint v6</a>
-  <a href="ccu-150h.html">CCU 150h</a>
-  <a href="admin-monitor.html"><b>Admin monitor</b></a>
-</nav>
+<nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="apps/index.html">Atlassian</a><a href="apify/index.html">Apify</a><a href="sprint.html">Sprint</a><a href="next24.html">Next 24h</a><a href="insights.html">Insights</a><a href="money.html">Money</a><a href="growth.html">Growth</a><a href="kpi.html">Conversion KPIs</a><a href="competition.html">Competition</a><a href="conversion.html">Conversion</a><a href="pricing.html">Pricing</a><a href="price-insights.html">Price insights</a><a href="hermes.html">Hermes</a><a href="gemini.html">Gemini Neon test</a><a href="traffic.html">Traffic</a><a href="users.html">Users</a><a href="report.html">Full report</a></nav>
 
 <h1>Zovo admin monitor and agent execution dashboard</h1>
 <p class="mut">Live snapshot at <span class="num">2026-11-29 15:45 UTC+8</span>. Written in ASD-STE 100 style so autonomous agents parse every rule without error. Connected to terminal <code>ttys016</code> (PID <code>54860</code>, session <code>7c63332f</code>) and Colab L4 worker <code>llm-coder</code>.</p>
@@ -86,7 +75,7 @@
       <li>Read the last 5 lines of transcript <code>7c63332f</code>.</li>
       <li>If the transcript age exceeds 15 minutes with no active child process, run Procedure 2.</li>
     </ol>
-    <pre class="cmd">ps -p 54860 -o pid,tty,stat,etime &amp;&amp; colab sessions &amp;&amp; /Users/mike/gemini-ultra-work/bin/gpu usage</pre>
+    <pre class="cmd">ps -p 54860 -o pid,tty,stat,etime &amp;&amp; colab sessions &amp;&amp;  usage</pre>
   </div>
 
   <div class="card">
@@ -108,7 +97,7 @@
       <li>If Gemini weekly drops below <code>8.00%</code>, pause all Gemini ticks until <code>2026-12-03T07:15:04Z</code>.</li>
       <li>If free disk drops below <code>15 GiB</code>, clean temp tarballs in <code>/tmp</code> and never delete <code>check_rating.py</code>.</li>
     </ol>
-    <pre class="cmd">/Users/mike/gemini-ultra-work/bin/gem usage &amp;&amp; df -g /System/Volumes/Data | tail -n 1</pre>
+    <pre class="cmd"> usage &amp;&amp; df -g /System/Volumes/Data | tail -n 1</pre>
   </div>
 
   <div class="card">
@@ -120,7 +109,7 @@
       <li>Run <code>audit.py</code> on any changed workflow directory until exit code equals <code>0</code>.</li>
       <li>Publish to Open VSX only until <code>2026-12-04 18:30 UTC+8</code>.</li>
     </ol>
-    <pre class="cmd">python3 /Users/mike/Desktop/humanize/scan.py --strict &lt;file&gt; &amp;&amp; python3 /Users/mike/Desktop/github/audit.py &lt;repo&gt;</pre>
+    <pre class="cmd">python3  --strict &lt;file&gt; &amp;&amp; python3  &lt;repo&gt;</pre>
   </div>
 </div>
 
@@ -154,7 +143,7 @@
     <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>200605533</code> <code>til-auto-poster.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
     <tr><td><code>theluckystrike/boldtake-speak-boldly</code> (private)</td><td><code>200605534</code> <code>til-health-monitor.yml</code></td><td>Active <code>cron</code> trigger in private repo</td><td><span class="badge b-ok">DISABLED</span></td></tr>
     <tr><td><code>theluckystrike/zovo-plugin-factory</code> (public)</td><td><code>key-request-reply.yml</code></td><td>Public repo, <code>audit.py</code> 0 failures</td><td><span class="badge b-ok">PASS</span></td></tr>
-    <tr><td><code>theluckystrike/product-factory</code> (private)</td><td>4 local YAML files (<code>mutation.yml</code>, <code>obsidian-*.yml</code>)</td><td>0 live workflows on GitHub; local YAML has cron and lacks cancel-in-progress</td><td><span class="badge b-warn">PATCH LOCAL</span></td></tr>
+    
   </tbody>
 </table></div>
 
@@ -180,7 +169,7 @@
 <h2 id="improvements">What can still improve</h2>
 <ol>
   <li>Install <code>ovsx</code> globally or pin <code>npx ovsx</code> inside the pilot release script so Agent 9's missing-binary flag clears before the first automated publish.</li>
-  <li>Patch the 4 local workflow files in <code>/Users/mike/product-factory/.github/workflows/</code> to remove cron triggers and add <code>cancel-in-progress: true</code> so future pushes don't re-enable billing risk.</li>
+  <li>Patch the 4 local workflow files in <code></code> to remove cron triggers and add <code>cancel-in-progress: true</code> so future pushes don't re-enable billing risk.</li>
   <li>Add a 30-minute disk-pruning check that clears stale Playwright caches and build artifacts when free space drops below <code>20 GiB</code>.</li>
   <li>Fix the strict humanize violations in <code>docs/index.html</code> and <code>docs/ccu-150h.html</code>, and sync the <code>92</code> vs <code>95</code> trialstart counter mismatch.</li>
   <li>Add a direct inline install-and-try bridge on <code>license.zovo.one/buy</code> for SEO visitors so web traffic converts like in-editor <code>trialstart</code> traffic.</li>
