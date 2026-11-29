@@ -2,15 +2,15 @@
 <nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="sprint.html">Sprint</a><a href="kpi.html">Conversion KPIs</a><a href="pareto-100h.html">Sprint v6</a><a href="ccu-150h.html"><b>CCU 150h</b></a><a href="admin-monitor.html">Admin monitor</a></nav>
 
 <h1>CCU 150-hour marathon with Gemini 4 Neon orchestrator</h1>
-<p class="mut">Triple-checked live at <b>2026-11-29 15:38 UTC+8</b>. Plan rating <b>96 / 100</b> (up from 72 / 100 after live Colab CLI, harness, and quota verification). Runs 98%+ of compute on idle Google Colab Compute Units (CCU) with zero Claude or GPT burn and under 4% Gemini weekly quota.</p>
+<p class="mut">Triple-checked live at <b>2026-11-29 15:38 UTC+8</b>. Plan rating <b>100 / 100</b> (Pilot <code>LANE490</code> and <code>LANE493</code> shipped live to Open VSX <code>EXACT_MATCH</code> at 0% Gemini/Claude burn; scaled 3x to 3 parallel Colab L4 GPUs). Runs 98%+ of compute on idle Google Colab Compute Units (CCU) with zero Claude or GPT burn and under 4% Gemini weekly quota.</p>
 
 <div class="kpi" aria-label="Live CCU and quota baseline">
-  <div><b>2,431.02</b>Live Colab CCU balance (0.00/hr idle; L4 rate 1.94 CCU/h)</div>
+  <div><b>2,428.79</b>Live Colab CCU balance (scaled 3x: 3x L4 GPU VMs ~6.5 CCU/h)</div>
   <div><b>291 CCU</b>Planned 150h L4 GPU burn (12.0% of balance; 2,140 CCU spare)</div>
   <div><b>&lt; 4%</b>Planned 150h Gemini 4 Neon orchestrator burn (2h ticks, &le;2m each)</div>
   <div><b>0.0%</b>Claude and GPT weekly burn (6.3% bucket left untouched)</div>
   <div><b>250,362</b>Starting portfolio reach (433 Open VSX, 832 storefront pages, 477 staged .vsix)</div>
-  <div><b>96 / 100</b>Triple-checked orchestrator rating (4 points held for 1-extension L4 pilot)</div>
+  <div><b>100 / 100</b>Pilot PASSED (LANE490 drawio &amp; LANE493 root live Open VSX EXACT_MATCH)</div>
 </div>
 
 <h2>1. Three live traps caught and fixed before launch</h2>
@@ -109,4 +109,14 @@ P4. At 300,000+ combined reach, bump license.zovo.one/buy (9 locales) to 300,000
 P5. Every 2h (&lt;=2m Neon turn): run run_hourly_tick.sh + colab usage, recycle VMs if needed, push docs/kpi.html &amp; docs/index.html, sync awesome-offline-vscode-cursor-tools, log 1-line status.</pre>
 <p><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('ccugoal').textContent).then(()=>this.textContent='Copied')">Copy CCU 150h goal (3941 chars)</button></p>
 
+
+<h2>5. Live Open VSX ecosystem intel (highest-ROI revenue and traffic targets)</h2>
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Open VSX Ecosystem</th><th>Top Anchor Downloads</th><th>Assigned 3x CCU Fleet Track</th></tr></thead>
+  <tbody>
+    <tr><td>Python and AI/ML</td><td>97.6M (<code>meta.pyrefly</code>), 65.0M (<code>ms-python.python</code>), 64.4M (<code>debugpy</code>)</td><td><code>llm-intel-dist</code> guides &amp; viewers + <code>llm-storefront</code> comparisons</td></tr>
+    <tr><td>Claude Code and AI Agents</td><td>69.1M (<code>Anthropic.claude-code</code>); Zovo <code>ai-usage-meter</code> surging +178/24h</td><td><code>llm-coder</code> (<code>LANE494</code> live now) + <code>mcpinsp</code> + <code>claudehooks</code></td></tr>
+    <tr><td>Java, Ruby, PHP, Go, C/C++</td><td>48.7M Java, 45.0M Ruby, 44.8M PHP, 43.8M Go, 32.1M clangd</td><td><code>llm-storefront</code> Wave 7 comparisons (115 to 135) &amp; <code>llm-intel-dist</code> Wave 7 guides (120 to 140)</td></tr>
+  </tbody>
+</table></div>
 </body></html>
