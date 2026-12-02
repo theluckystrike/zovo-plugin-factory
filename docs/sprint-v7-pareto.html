@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sprint v7 100-hour Pareto plan and 4x L4 CCU scale</title>
+  <meta name="description" content="Zovo 100-hour Pareto Sprint v7 plan using 4x parallel Colab L4 GPUs, Top-150 TRIAL2 upgrades, 15 high-WTP builds, and zero-churn distribution.">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .num{font-weight:700;font-variant-numeric:tabular-nums}
+    pre.goalbox{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,monospace}
+  </style>
+</head>
+<body>
+<nav class="top">
+  <a href="index.html">Overview</a>
+  <a href="products.html">Products</a>
+  <a href="vscode/index.html">VS Code</a>
+  <a href="open/index.html">Guides</a>
+  <a href="tools/index.html">Browser tools</a>
+  <a href="sprint.html">Sprint</a>
+  <a href="kpi.html">Conversion KPIs</a>
+  <a href="ccu-150h.html">CCU 150h</a>
+  <a href="admin-monitor.html">Admin monitor</a>
+  <a href="sprint-v7-pareto.html"><b>Sprint v7</b></a>
+</nav>
+
+<h1>Sprint v7 100-hour Pareto plan and 4x L4 CCU scale</h1>
+<p class="mut">Live snapshot at <span class="num">2026-12-02 17:20 UTC+8</span>. Written in ASD-STE 100 style for autonomous multi-GPU execution across 489 live Open VSX extensions and 309,276 combined reach.</p>
+
+<div class="kpi" aria-label="Sprint v7 live baseline">
+  <div><b>309,276</b>Combined reach (294,975 Open VSX + 14,301 VSC; +12,973/24h)</div>
+  <div><b>489</b>Indexed live Open VSX extensions (11 shy of 500)</div>
+  <div><b>2,308.42</b>Colab CCU balance (4x L4 100h = 932 CCU; 1,376 left)</div>
+  <div><b>150 / 150</b>Top-150 P1 extensions pending TRIAL2 + EN/ZH-CN upgrade</div>
+  <div><b>49.2h</b>Left until Dec 4 18:30 UTC+8 VS Marketplace RPM trickle</div>
+  <div><b>74 / 100</b>Traffic and distribution rating (92 reach vs 32 conversion)</div>
+</div>
+
+<h2>Distribution and traffic rating breakdown</h2>
+<p>Overall distribution and traffic scores <span class="num">74 / 100</span>. Volume is strong while monetization capture and secondary distribution channels remain under-built.</p>
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Dimension</th><th>Score</th><th>Verified live metric</th></tr></thead>
+  <tbody>
+    <tr><td>Open VSX organic velocity</td><td><code>92 / 100</code></td><td><code>294,975</code> downloads across <code>489</code> live listings (<code>+12,221/24h</code>, <code>20.63x</code> VSC ratio)</td></tr>
+    <tr><td>VS Code Marketplace momentum</td><td><code>78 / 100</code></td><td><code>14,301</code> installs (<code>+752/24h</code> organic growth with zero publishes during cooldown)</td></tr>
+    <tr><td>APAC and AI-IDE distribution</td><td><code>48 / 100</code></td><td>Only <code>23/207</code> repos have ZH-CN READMEs, <code>0</code> Trae tags, stale awesome list, no GH Release <code>.vsix</code> mirrors</td></tr>
+    <tr><td>Traffic-to-cash conversion</td><td><code>32 / 100</code></td><td><code>4</code> paid (<code>$76</code>) from <code>309k</code> reach; <code>150/150</code> Top-150 P1 upgrades still pending; <code>750</code> bot Stripe opens caught</td></tr>
+  </tbody>
+</table></div>
+
+<h2>4x parallel Colab L4 CCU budget</h2>
+<p>Override <code>GPU_MAX_PAR=4 GPU_CCU_FLOOR=500</code> to mobilize idle Colab compute safely above the 500 CCU floor. Drop to 3x L4 only if Colab returns HTTP 412 capacity limits.</p>
+<div class="tblw"><table class="tbl">
+  <thead><tr><th>Parallel L4 count</th><th>100h nominal (1.94/h)</th><th>100h buffered (2.33/h)</th><th>150h buffered (2.33/h)</th><th>Remaining CCU (from 2,308.42)</th></tr></thead>
+  <tbody>
+    <tr><td>2x L4</td><td><code>388 CCU</code></td><td><code>466 CCU</code></td><td><code>699 CCU</code></td><td><code>1,609.42 CCU</code></td></tr>
+    <tr><td>3x L4</td><td><code>582 CCU</code></td><td><code>699 CCU</code></td><td><code>1,048.50 CCU</code></td><td><code>1,259.92 CCU</code></td></tr>
+    <tr><td>4x L4 (recommended)</td><td><code>776 CCU</code></td><td><code>932 CCU</code></td><td><code>1,398.00 CCU</code></td><td><code>910.42 CCU</code> (above 500 floor)</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Five Pareto 80/20 execution lanes</h2>
+<ol>
+  <li>P0. Finish deploying the <code>zovo-license</code> Worker anti-bot guard on <code>/pay/*</code> and <code>/pp/*</code> to block the 750-session crawler burst and filter <code>2026-12-02 08:05-09:25Z</code> in <code>kpi_fetch.py</code>.</li>
+  <li>P1. Fix <code>ccu_zero_quota_supervisor.py</code> to read <code>ccu_150h_p0_p1_state.json</code> (150 pending) and run 4x L4 GPUs across all 150 remaining Top-150 Open VSX extensions (<code>313.9k/30d</code> traffic) with first-click <code>TRIAL2 trialstart</code>, EN/ZH-CN READMEs, and Cursor/Windsurf/Trae keywords.</li>
+  <li>P2. Build 15 zero-overlap high-WTP extensions (5 AI-IDE, 5 B2B regulated <code>$59</code> Team, 5 paid-rival umbrellas) plus 6 Wave-2 vertical Extension Packs (0.1 CCU each). Zero passive generic viewers.</li>
+  <li>P3. Execute zero-SEO-churn distribution. Sync <code>awesome-offline-vscode-cursor-tools</code> to all 489+ listings, mirror top <code>.vsix</code> releases to GitHub Releases for China/APAC sideloading, and link <code>vscode.zovo.one/open-vsx/</code> from the <code>theluckystrike</code> profile and top 15 owned repos while keeping <code>vscode.zovo.one</code> HTML stable.</li>
+  <li>P4. Hold zero <code>vsce publish</code> until <code>2026-12-04 18:30 UTC+8</code> (49.2h left), then trickle <code>post-dec4-trickle-top10/trickle_schedule.tsv</code> at 2 to 3/day led by proven RPM winners (<code>zovo-can-dbc-viewer</code>, <code>mermaid-viewer</code>, <code>zovo-hex-viewer</code>).</li>
+</ol>
+
+<h2>Human-input-only dependencies (do not block agents)</h2>
+<ol>
+  <li>Complete Creem Merchant of Record onboarding in Desktop 1 Chrome to supply live Alipay and WeChat Pay checkout links for China and APAC buyers.</li>
+  <li>Confirm Microsoft Rep <code>733be9c8</code> cooldown lift after <code>2026-12-04 18:30 UTC+8</code> before authorizing the 2 to 3/day VS Marketplace trickle.</li>
+  <li>Optional secondary stores. Sign in once on CDP <code>9277</code> for JetBrains plugin approvals, and supply fresh Atlassian Forge / Apify API tokens when ready.</li>
+</ol>
+
+<h2 id="goal">Copyable 100-hour Sprint v7 goal command (under 4,000 characters)</h2>
+<p class="mut">Saved at <code>/Users/mike/zovo-openvsx-monetization-intel/goal-100h-pareto-v7.txt</code> and copied to clipboard.</p>
+<pre id="v7goal" class="goalbox">/goal Execute Zovo 100-Hour Pareto Sprint v7 (4x Colab L4 CCU Multi-GPU + Conversion/Revenue Scale, 2026-12-02 to 2026-12-06, 100% pre-authorized end-to-end).
+
+VERIFIED LIVE BASELINE (2026-12-02 17:18 UTC+8):
+- Portfolio: 309,276 combined reach (294,975 Open VSX across 489 indexed listings [+12,221/24h] + 14,301 VS Code Marketplace [+752/24h], 20.63x ratio). 4 paid Stripe ($76.00, 100% email-to-paid) + 2 GH Sponsors.
+- Compute &amp; Safety: 2,308.42 Colab CCU (500 CCU floor -&gt; 1,808.42 usable; 4x L4 buffered 2.33/h = 932 CCU for 100h leaving 1,376 CCU). Gemini weekly 81.89%, 3P weekly 89.26%, host disk 62 GiB free (15 GiB floor), GitHub Actions hard-capped at $10/mo ($0 spent).
+- Hard Compliance: ZERO vsce publish until 2026-12-04 18:30 UTC+8 (49.2h left, Rep 733be9c8). Keep vscode.zovo.one bulk SEO paused (892 pages stable for Google). Zero startup popups, free stays free, QGATE1 100/100 + VER28 + VER33 + humanize scan.py --strict exit 0 + github/audit.py exit 0 + Open VSX EXACT_MATCH on every release.
+
+4X PARALLEL COLAB L4 CCU ARCHITECTURE (MAX THROUGHPUT):
+- Override GPU_MAX_PAR=4 GPU_CCU_FLOOR=500 (drop to 3x L4 only on Colab HTTP 412). Run llm-coder-1..4 on disjoint ports 9396..9399 with decoupled async Stage 2 (VER28/VER33/pubok/ovsx publish) and fcntl.flock on LIVE.tsv, VER-recheck.txt, VER-verdict.tsv, and marketplace_mirror_queue.tsv.
+- CRITICAL BUG FIX FIRST: Fix ccu_zero_quota_supervisor.py so it reads ccu_150h_p0_p1_state.json (p1_done=0, 150 remaining!) instead of legacy ccu_attempted_slugs.json (which falsely logged 'P1 pool complete').
+
+PARETO 80/20 EXECUTION QUEUE (ONLY HIGHEST ROI ON CASH &amp; SCALE):
+P0 (IMMEDIATE REVENUE PROTECTION): Finish deploying zovo-license Worker /pay/* and /pp/* anti-bot guard (blocking the 750-session crawler burst with 403/click-gate + X-Robots-Tag: noindex), run full Worker tests, deploy via wrangler, and confirm kpi_fetch.py filters the 2026-12-02 08:05-09:25Z bot burst cleanly.
+P1 (FASTEST CASH, 313.9K/30D TRAFFIC): Run 4x L4 GPUs across all 150 pending Top-150 live Open VSX extensions (lead with zovo-docx-editor +321/24h, tensor-viewer +194, zovo-run-cpp +156, zovo-elf-pe-viewer +134, xmind-mind-map-viewer +123, audio-preview-vscode +121, zovo-jar-viewer +117, zovo-json-tree-viewer +107) to ship first-click TRIAL2 trialstart + bilingual EN/ZH-CN README + Cursor/Windsurf/Trae keywords (+$81 to +$324/mo projected).
+P2 (CATALOG 489 -&gt; 510+ ZERO-OVERLAP HIGH-WTP ONLY): Ship 15 zero-overlap high-WTP builds (NO passive generic viewers): 5 AI-IDE (zovo-langgraph-trace-viewer, zovo-mcp-schema-bench, zovo-claude-code-transcript-auditor, zovo-rag-chunk-visualizer, zovo-ai-prompt-eval-diff), 5 B2B Regulated $59 Team (zovo-soc2-evidence-collector, zovo-bacnet-modbus-viewer, zovo-ifc-bim-viewer, zovo-opcua-nodeset-viewer, zovo-spdx-vex-compliance-auditor), 5 Paid-Rival Umbrellas (zovo-wallaby-live-test-runner, zovo-gitlens-blame-heatmap, zovo-k8s-lens-cluster-studio, zovo-sourcetrail-callgraph, zovo-figma-token-inspector) + 6 Wave-2 vertical Extension Packs (0.1 CCU each: robotics, finance, bio, telecom, aerospace, api-test).
+P3 (ZERO-SEO-CHURN ORGANIC DISTRIBUTION): Sync /Users/mike/awesome-offline-vscode-cursor-tools/README.md to all 489+ live listings; mirror top staged .vsix releases to GitHub Releases via gh release create for China/APAC sideloading; link vscode.zovo.one/open-vsx/ from theluckystrike Profile README and top 15 owned repos.
+P4 (POST-DEC 4 18:30 UTC+8 VSC RPM TRICKLE): After owner confirms Rep 733be9c8 unlock, execute post-dec4-trickle-top10/trickle_schedule.tsv at 2-3/day starting with proven RPM winners (Day 1: zovo-can-dbc-viewer &gt;$7.47/1k, mermaid-viewer $4.06/1k, zovo-hex-viewer $2.23/1k; Day 2: sqlite-table-viewer, ai-usage-meter, zovo-arxml-mdf4-inspector).
+P5 (HOURLY TELEMETRY): Update docs/kpi.html and docs/index.html ([skip ci]), enforce 500 CCU + 15 GiB disk + 8% Gemini floors, report 1-line KPI &amp; 1-100 rating hourly.</pre>
+<p><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('v7goal').textContent).then(()=>this.textContent='Copied')">Copy Sprint v7 goal command</button></p>
+
+</body>
+</html>
