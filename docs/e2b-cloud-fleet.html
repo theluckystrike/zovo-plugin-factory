@@ -18,15 +18,7 @@
   </style>
 </head>
 <body>
-<nav class="top">
-  <a href="index.html">Overview</a>
-  <a href="products.html">Products</a>
-  <a href="kpi.html">Conversion KPIs</a>
-  <a href="ccu-150h.html">CCU 150h</a>
-  <a href="admin-monitor.html">Admin monitor</a>
-  <a href="sprint-v7-pareto.html">Sprint v7</a>
-  <a href="e2b-cloud-fleet.html"><b>E2B cloud fleet</b></a>
-</nav>
+<nav class="top"><a href="index.html">Overview</a><a href="products.html">Products</a><a href="vscode/index.html">VS Code</a><a href="open/index.html">Guides</a><a href="tools/index.html">Browser tools</a><a href="apps/index.html">Atlassian</a><a href="apify/index.html">Apify</a><a href="sprint.html">Sprint</a><a href="next24.html">Next 24h</a><a href="insights.html">Insights</a><a href="money.html">Money</a><a href="growth.html">Growth</a><a href="kpi.html">Conversion KPIs</a><a href="competition.html">Competition</a><a href="conversion.html">Conversion</a><a href="pricing.html">Pricing</a><a href="price-insights.html">Price insights</a><a href="hermes.html">Hermes</a><a href="gemini.html">Gemini Neon test</a><a href="traffic.html">Traffic</a><a href="users.html">Users</a><a href="report.html">Full report</a></nav>
 
 <h1>Zovo E2B cloud sandbox fleet and execution guide</h1>
 <p class="mut">Live cloud run completed at <span class="num">2026-12-02 18:40 UTC+8</span>. Written in ASD-STE 100 style so autonomous agents offload packaging, verification, funnel QA, and paid deliverables to E2B Firecracker microVMs at zero local Mac disk cost and zero private GitHub Actions billing.</p>
@@ -66,7 +58,7 @@
       <li>Read <code>e2b_fleet_report.json</code> after exit code <code>0</code>.</li>
       <li>Confirm <code>zero_stripe_leak</code> equals <code>total_vsix_audited</code> and <code>locales_ok</code> equals <code>9</code>.</li>
     </ol>
-    <pre class="cmd">/Users/mike/Desktop/e2b/.venv/bin/python /Users/mike/zovo-openvsx-monetization-intel/e2b_fleet_runner.py</pre>
+    <pre class="cmd"> </pre>
   </div>
 
   <div class="card">
@@ -77,7 +69,7 @@
       <li>Reject any extension with <code>buy_stripe_hits &gt; 0</code> or missing <code>trialstart</code>.</li>
       <li>Publish to Open VSX only until <code>2026-12-04 18:30 UTC+8</code>.</li>
     </ol>
-    <pre class="cmd">/Users/mike/Desktop/e2b/.venv/bin/python /Users/mike/zovo-openvsx-monetization-intel/e2b_parallel_gate.py --audit-funnel --verify-vsix /Users/mike/zovo-openvsx-monetization-intel/post-dec4-trickle-top10 --workers 10</pre>
+    <pre class="cmd">  --audit-funnel --verify-vsix  --workers 10</pre>
   </div>
 
   <div class="card">
@@ -88,7 +80,7 @@
       <li>Close every E2B sandbox with a <code>with Sandbox.create() as sbx:</code> block.</li>
       <li>Never add private GitHub Actions cron workflows; run recurring cloud probes on E2B instead.</li>
     </ol>
-    <pre class="cmd">python3 /Users/mike/Desktop/github/audit.py /Users/mike/plugin-market-intel-work/factory/site</pre>
+    <pre class="cmd">python3  </pre>
   </div>
 
   <div class="card">
@@ -99,7 +91,7 @@
       <li>Export the signed air-gapped <code>.xlsx</code> or PDF sheet in under <code>5 seconds</code>.</li>
       <li>Deliver the download link to the buyer email without touching local Mac storage.</li>
     </ol>
-    <pre class="cmd">ls -lh /Users/mike/zovo-openvsx-monetization-intel/zovo_enterprise_rollout_deliverable.xlsx</pre>
+    <pre class="cmd">ls -lh </pre>
   </div>
 </div>
 
